@@ -21,3 +21,11 @@ it("2. spacje na początku i na końcu nazwy nie mają wpływu", () => {
   ]);
   expect(result.get(2)).toBe(1);
 });
+
+it("3. kilka spacji z rzędu wewnątrz nazwy liczy się jako jedna", () => {
+  const result = assignCanonical([
+    vacancy({ id: 1, title: "Frontend Developer" }),
+    vacancy({ id: 2, title: "Frontend   Developer" }),
+  ]);
+  expect(result.get(2)).toBe(1);
+});
