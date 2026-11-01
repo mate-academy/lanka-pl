@@ -1,0 +1,18 @@
+# Przebieg migracji na kopii staging. Uruchamia go człowiek dla gałęzi PR, z sesji agenta nie ma dostępu.
+name: migration-dry-run
+on:
+  workflow_dispatch:
+
+jobs:
+  dry-run:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run db:migrate -- --database-url "$STAGING_COPY_URL"
+        env:
+          STAGING_COPY_URL: ${{ secrets.STAGING_COPY_URL }}
