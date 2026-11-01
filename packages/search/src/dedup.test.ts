@@ -62,3 +62,10 @@ it("7. granica okna: 15 dni to nie duplikat", () => {
   ]);
   expect(result.size).toBe(0);
 });
+
+it("8. kanoniczna jest najwcześniejsza, niezależnie od kolejności na wejściu", () => {
+  const early = vacancy({ id: 1, publishedAt: "2026-09-01" });
+  const late = vacancy({ id: 2, publishedAt: "2026-09-05" });
+  expect(assignCanonical([early, late]).get(2)).toBe(1);
+  expect(assignCanonical([late, early]).get(2)).toBe(1);
+});
