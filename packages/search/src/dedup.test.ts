@@ -69,3 +69,11 @@ it("8. kanoniczna jest najwcześniejsza, niezależnie od kolejności na wejściu
   expect(assignCanonical([early, late]).get(2)).toBe(1);
   expect(assignCanonical([late, early]).get(2)).toBe(1);
 });
+
+it("9. ta sama data: kanoniczna ma mniejsze id, niezależnie od kolejności", () => {
+  const a = vacancy({ id: 7001, publishedAt: "2026-09-01" });
+  const b = vacancy({ id: 7002, publishedAt: "2026-09-01" });
+  expect(assignCanonical([a, b]).get(7002)).toBe(7001);
+  expect(assignCanonical([b, a]).get(7002)).toBe(7001);
+  expect(assignCanonical([b, a]).has(7001)).toBe(false);
+});
