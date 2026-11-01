@@ -37,3 +37,12 @@ it("4. „Front-end Developer” i „Frontend Developer” to nie duplikaty", (
   ]);
   expect(result.size).toBe(0);
 });
+
+it("5. różne firmy lub różne miasta to nie duplikaty", () => {
+  const result = assignCanonical([
+    vacancy({ id: 1 }),
+    vacancy({ id: 2, companyId: 2 }),
+    vacancy({ id: 3, city: "Kraków" }),
+  ]);
+  expect(result.size).toBe(0);
+});
