@@ -54,3 +54,11 @@ it("6. granica okna: 14 dni to duplikat", () => {
   ]);
   expect(result.get(2)).toBe(1);
 });
+
+it("7. granica okna: 15 dni to nie duplikat", () => {
+  const result = assignCanonical([
+    vacancy({ id: 1, publishedAt: "2026-09-01" }),
+    vacancy({ id: 2, publishedAt: "2026-09-16" }),
+  ]);
+  expect(result.size).toBe(0);
+});
