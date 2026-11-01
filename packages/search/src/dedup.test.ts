@@ -13,3 +13,11 @@ it("1. wielkość liter w nazwie nie wpływa na grupowanie", () => {
   ]);
   expect(result.get(2)).toBe(1);
 });
+
+it("2. spacje na początku i na końcu nazwy nie mają wpływu", () => {
+  const result = assignCanonical([
+    vacancy({ id: 1, title: "Frontend Developer" }),
+    vacancy({ id: 2, title: "  Frontend Developer " }),
+  ]);
+  expect(result.get(2)).toBe(1);
+});
