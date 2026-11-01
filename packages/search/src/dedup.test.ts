@@ -29,3 +29,11 @@ it("3. kilka spacji z rzędu wewnątrz nazwy liczy się jako jedna", () => {
   ]);
   expect(result.get(2)).toBe(1);
 });
+
+it("4. „Front-end Developer” i „Frontend Developer” to nie duplikaty", () => {
+  const result = assignCanonical([
+    vacancy({ id: 1, title: "Front-end Developer" }),
+    vacancy({ id: 2, title: "Frontend Developer" }),
+  ]);
+  expect(result.size).toBe(0);
+});
