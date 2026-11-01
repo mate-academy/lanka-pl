@@ -69,6 +69,21 @@ export DATABASE_URL=postgres://localhost:5433/lanka_test
 
 `npm run db:migrate` czyta adres z `--database-url`, a gdy go brak, z `DATABASE_URL`.
 
+## LN-207 na tej gałęzi
+
+Decyzje i przypadki są w `docs/ln-207/`. Historia commitów idzie krokami procesu: specyfikacja, po jednym commicie na przypadek z czerwonym przebiegiem w treści, migracja 0042 i porównanie z kodem, poprawki po review.
+
+Przebieg migracji, jak w sesji studium przypadku:
+
+```bash
+npm run db:reset:test
+npm run db:seed:test -- packages/db/test/seed/dedup-cases.sql
+npm run db:migrate -- --database-url postgres://localhost:5432/lanka_test
+npx tsx packages/db/scripts/compare-canonical.ts --database-url postgres://localhost:5432/lanka_test
+```
+
+Gałąź odtwarza studium przypadku razem z jego lukami. To nie jest rozwiązanie wzorcowe.
+
 ## Co jest tylko opisane
 
 W repozytorium nie ma kopii staging: `migration-dry-run` uruchamia człowiek w CI i ten job potrzebuje sekretu `STAGING_COPY_URL`. Dla Sonara jest tylko konfiguracja i krok w CI, serwera nie ma.
