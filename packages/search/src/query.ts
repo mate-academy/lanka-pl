@@ -4,6 +4,8 @@ import { and, desc, eq, ilike, isNull } from "drizzle-orm";
 export interface SearchParams {
   q: string;
   city: string;
+  // LN-214: dokładna nazwa firmy, z uwzględnieniem wielkości liter (R3)
+  company?: string;
 }
 
 export interface SearchRow {
@@ -15,7 +17,7 @@ export interface SearchRow {
 }
 
 // Zapytanie dzielimy na słowa: każde słowo musi być w nazwie stanowiska.
-export async function searchVacancies(db: Db, { q, city }: SearchParams): Promise<SearchRow[]> {
+export async function searchVacancies(db: Db, { q, city, company }: SearchParams): Promise<SearchRow[]> {
   const words = q.trim().split(/\s+/).filter(Boolean);
   const rows = await db
     .select({
@@ -32,6 +34,7 @@ export async function searchVacancies(db: Db, { q, city }: SearchParams): Promis
         eq(vacancies.status, "active"),
         isNull(vacancies.canonicalId),
         eq(vacancies.city, city),
+        company === undefined ? undefined : eq(companies.name, company),
         ...words.map((word) => ilike(vacancies.title, `%${word}%`)),
       ),
     )

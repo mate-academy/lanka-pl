@@ -33,6 +33,42 @@ describe("GET /search", () => {
   });
 });
 
+describe("GET /search, filtr firmy (LN-214)", () => {
+  const ZERNO: SearchRow[] = [
+    { id: 5604, company: "Zerno Tech", title: "Frontend Developer", city: "Warszawa", publishedAt: "2026-09-02" },
+  ];
+
+  it("R1: przekazuje company do wyszukiwania i zwraca tylko oferty tej firmy", async () => {
+    const search = vi.fn().mockResolvedValue(ZERNO);
+    const response = await buildApp({ search }).inject({
+      url: "/search",
+      query: { q: "frontend developer", city: "Warszawa", company: "Zerno Tech" },
+    });
+    expect(response.statusCode).toBe(200);
+    expect(response.json()).toEqual(ZERNO);
+    expect(search).toHaveBeenCalledWith({ q: "frontend developer", city: "Warszawa", company: "Zerno Tech" });
+  });
+
+  it("R2: firma bez takich ofert daje 200 i pustą listę", async () => {
+    const search = vi.fn().mockResolvedValue([]);
+    const response = await buildApp({ search }).inject({
+      url: "/search",
+      query: { q: "frontend developer", city: "Warszawa", company: "Chmurka" },
+    });
+    expect(response.statusCode).toBe(200);
+    expect(response.json()).toEqual([]);
+  });
+
+  it("R3: przekazuje nazwę firmy bez zmiany wielkości liter", async () => {
+    const search = vi.fn().mockResolvedValue([]);
+    await buildApp({ search }).inject({
+      url: "/search",
+      query: { q: "frontend developer", city: "Warszawa", company: "zerno tech" },
+    });
+    expect(search).toHaveBeenCalledWith({ q: "frontend developer", city: "Warszawa", company: "zerno tech" });
+  });
+});
+
 describe("GET /health", () => {
   it("odpowiada ok", async () => {
     const response = await buildApp({ search: vi.fn() }).inject({ url: "/health" });

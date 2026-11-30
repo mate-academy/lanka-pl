@@ -89,4 +89,19 @@ describe("search", () => {
     const rows = await searchVacancies(testDb.db, { q: "kierowca", city: "Warszawa" });
     expect(rows).toEqual([]);
   });
+
+  it("R1: filtr company zostawia tylko oferty tej firmy", async () => {
+    const rows = await searchVacancies(testDb.db, { q: "frontend developer", city: "Warszawa", company: "Zerno Tech" });
+    expect(rows.map((vacancy) => vacancy.id)).toEqual([5604]);
+  });
+
+  it("R2: firma bez takich ofert daje puste wyniki", async () => {
+    const rows = await searchVacancies(testDb.db, { q: "frontend developer", city: "Warszawa", company: "Chmurka" });
+    expect(rows).toEqual([]);
+  });
+
+  it("R3: nazwa firmy z inną wielkością liter nie daje wyników", async () => {
+    const rows = await searchVacancies(testDb.db, { q: "frontend developer", city: "Warszawa", company: "zerno tech" });
+    expect(rows).toEqual([]);
+  });
 });
